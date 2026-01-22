@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<tryton>
+    <data>
+        <!-- Custom Styled Form View -->
+        <record model="ir.ui.view" id="student_view_form">
+            <field name="model">student.student</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <![CDATA[
+                <form>
+                    <group id="personal_info" string="Personal Information" col="2">
+                        <label name="name"/>
+                        <field name="name"/>
+                        <label name="roll_no"/>
+                        <field name="roll_no"/>
+                    </group>
+                    <group id="contact_info" string="Contact Details" col="2">
+                        <label name="email"/>
+                        <field name="email"/>
+                    </group>
+                </form>
+                ]]>
+            </field>
+        </record>
+
+        <!-- Standard Tree View -->
+        <record model="ir.ui.view" id="student_view_tree">
+            <field name="model">student.student</field>
+            <field name="type">tree</field>
+            <field name="arch" type="xml">
+                <![CDATA[
+                <tree>
+                    <field name="name" expand="1"/>
+                    <field name="roll_no"/>
+                    <field name="email"/>
+                </tree>
+                ]]>
+            </field>
+        </record>
+
+        <record model="ir.action.act_window" id="act_student">
+            <field name="name">Students</field>
+            <field name="res_model">student.student</field>
+        </record>
+
+        <record model="ir.action.act_window.view" id="act_student_view1">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="student_view_tree"/>
+            <field name="act_window" ref="act_student"/>
+        </record>
+
+        <record model="ir.action.act_window.view" id="act_student_view2">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="student_view_form"/>
+            <field name="act_window" ref="act_student"/>
+        </record>
+
+        <menuitem
+            id="menu_student"
+            action="act_student"
+            name="Students"/>
+
+        <!-- Access Rights (Added to fix Import button) -->
+        <record model="ir.model.access" id="access_student">
+            <field name="model" search="[('model', '=', 'student.student')]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_delete" eval="True"/>
+        </record>
+    </data>
+</tryton>
